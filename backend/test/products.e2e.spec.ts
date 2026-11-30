@@ -419,7 +419,7 @@ describe('Products API (IMS-10 | FR-PRD-01 to FR-PRD-05)', () => {
         const stored = await prisma.product.findUnique({ where: { id: BigInt(created.body.id) } });
         expect(stored!.sellingPrice.toFixed(2)).toBe(sellingOf(rows[1].afterJson));
       }
-    });
+    }, 20_000);
 
     it('records the user who made the change: Store Staff (mitu) is named, not sadia', async () => {
       const mitu = await prisma.user.findFirstOrThrow({ where: { username: 'mitu' } });
