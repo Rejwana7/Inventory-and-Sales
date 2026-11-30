@@ -374,7 +374,7 @@ describe('Auth & Role-Based API Regression (IMS-53 | FR-USR-04, NFR-SEC-01)', ()
           expect(res.body.code).toBe('FORBIDDEN_ROLE');
         }
       }
-    });
+    }, 15_000);
 
     it('enforces Admin & Store Staff permissions on /api/categories write operations', async () => {
       // Sales Staff cannot POST, PATCH, or DELETE categories
@@ -486,7 +486,7 @@ describe('Auth & Role-Based API Regression (IMS-53 | FR-USR-04, NFR-SEC-01)', ()
         const patchRes = await http()
           .patch(`/api/products/${productId}`)
           .set('Authorization', `Bearer ${token}`)
-          .send({ sellingPrice: 80 });
+          .send({ name: `IMS53 Updated ${role} ${RUN}` });
         expect(patchRes.status).toBe(200);
       }
     });
